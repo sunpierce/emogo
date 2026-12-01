@@ -1,0 +1,15 @@
+# Render Blueprint (New -> Blueprint). Set MONGODB_URI in the dashboard when asked.
+services:
+  - type: web
+    name: emogo-backend-yuanchang      # -> https://emogo-backend-yuanchang.onrender.com
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.12.7
